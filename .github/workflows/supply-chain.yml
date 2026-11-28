@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      CANDIDATE_VERSION: v0.8.24
+      CANDIDATE_VERSION: v0.8.25
       DAPPER_IMAGE: local/resource-scheduler-dapper:${{ github.sha }}
-      TRIVY_IMAGE: aquasec/trivy:0.74.0@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
+      TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
 
     steps:
       - name: Check out candidate
@@ -185,18 +185,18 @@ jobs:
             exit 1
           fi
           grep -F 'go1.27.4' evidence/docker-cli-go-version.txt >/dev/null
-          grep -F $'dep\tgolang.org/x/text\tv0.43.0\t' evidence/docker-cli-go-version.txt >/dev/null
+          grep -F $'dep\tgolang.org/x/text\tv0.44.0\t' evidence/docker-cli-go-version.txt >/dev/null
           grep -F $'dep\tgoogle.golang.org/grpc\tv1.83.2\t' evidence/docker-cli-go-version.txt >/dev/null
           grep -F $'dep\tgithub.com/moby/go-archive\tv0.3.0\t' evidence/buildx-go-version.txt >/dev/null
           grep -F $'dep\tgolang.org/x/mod\tv0.42.0\t' evidence/buildx-go-version.txt >/dev/null
           grep -F $'dep\tgoogle.golang.org/grpc\tv1.83.2\t' evidence/buildx-go-version.txt >/dev/null
           for manifest in evidence/docker-cli-go-version.txt evidence/buildx-go-version.txt; do
-            grep -F $'dep\tgolang.org/x/net\tv0.62.0\t' "$manifest" >/dev/null
+            grep -F $'dep\tgolang.org/x/net\tv0.63.0\t' "$manifest" >/dev/null
             grep -F $'dep\tgo.opentelemetry.io/otel/sdk\tv1.47.0\t' "$manifest" >/dev/null
             grep -F $'dep\tgo.opentelemetry.io/otel/trace\tv1.47.0\t' "$manifest" >/dev/null
           done
-          grep -F $'dep\tgithub.com/containerd/containerd/v2\tv2.3.6\t' evidence/buildx-go-version.txt >/dev/null
-          grep -F $'package\tlinux-libc-dev:amd64\tamd64\t7.0.0-43.43' evidence/dapper-dpkg.tsv >/dev/null
+          grep -F $'dep\tgithub.com/containerd/containerd/v2\tv2.3.7\t' evidence/buildx-go-version.txt >/dev/null
+          grep -F $'package\tlinux-libc-dev:amd64\tamd64\t7.0.0-44.44' evidence/dapper-dpkg.tsv >/dev/null
           docker run --rm --entrypoint go --volume "$PWD:/work:ro" "$DAPPER_IMAGE" \
             version -m /work/bin/resource-scheduler \
             > evidence/resource-scheduler-go-version.txt
