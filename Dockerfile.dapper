@@ -61,7 +61,7 @@ ADD --checksum=sha256:408ba056d39651c2489b59522a614276d7a96020c6a401e73cd0da7d77
 ADD --checksum=sha256:1ecbef0e96b486714a5b5ecd638fd7dc4a70178f7b2530d58c9664f773eecef0 https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/libc-dev-bin_2.43-2ubuntu2.7_amd64.deb /tmp/pasturestack-glibc/libc-dev-bin.deb
 ADD --checksum=sha256:338a4f0c8fc38f1002447096c62cb412cfa3a5eab034857aec33e343d429551d https://archive.ubuntu.com/ubuntu/pool/main/g/glibc/libc6-dev_2.43-2ubuntu2.7_amd64.deb /tmp/pasturestack-glibc/libc6-dev.deb
 
-ADD --checksum=sha256:3a3adc14e3332fc017b1d0e4e39655298a2a977d51db6e80de533ac60137b07f https://snapshot.ubuntu.com/ubuntu/20261107T200000Z/pool/main/l/linux/linux-libc-dev_7.0.0-43.43_amd64.deb /tmp/linux-libc-dev.deb
+ADD --checksum=sha256:b1bd69037483894be260e934503e8c99debebb6d622e3d5010e79fea4108ee43 https://snapshot.ubuntu.com/ubuntu/20261107T200000Z/pool/main/l/linux/linux-libc-dev_7.0.0-44.44_amd64.deb /tmp/linux-libc-dev.deb
 ADD --checksum=sha256:44ebbeb6493eacffbc460ca71446959ba86a00b2e23515e4cfb1a5cc317d6672 https://security.ubuntu.com/ubuntu/pool/main/p/pcre2/libpcre2-8-0_10.46-1ubuntu0.1_amd64.deb /tmp/libpcre2-8-0.deb
 ADD --checksum=sha256:bedeef1cf3268f90338c411cdb0a45b224d0660fd2240f310f380316c8244606 https://security.ubuntu.com/ubuntu/pool/main/b/brotli/libbrotli1_1.2.0-3ubuntu0.1_amd64.deb /tmp/libbrotli1.deb
 RUN set -eux; \

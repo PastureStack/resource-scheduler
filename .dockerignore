@@ -2,6 +2,7 @@
 !Dockerfile.dapper
 !ubuntu-apt.lock
 !ubuntu-security-packages.lock
+!ubuntu-20261128-security.lock
 !scripts/
 !scripts/install-ubuntu-security-updates
 !toolchain/
