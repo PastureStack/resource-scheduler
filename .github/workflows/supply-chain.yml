@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
-      CANDIDATE_VERSION: v0.8.25
+      CANDIDATE_VERSION: v0.8.26
       DAPPER_IMAGE: local/resource-scheduler-dapper:${{ github.sha }}
       TRIVY_IMAGE: ghcr.io/aquasecurity/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
 
@@ -372,13 +372,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 .github/scripts/test-publication-input.py
+          python3 .github/scripts/test-release-assets.py
+          bash scripts/assess-runtime-vulnerabilities evidence/runtime-security.effective.json evidence "$RUNTIME_IMAGE"
           mkdir -p dist/security-runtime
           docker image inspect "$RUNTIME_IMAGE" > dist/security-runtime/images.json
           docker save "$RUNTIME_IMAGE" | gzip -n > dist/security-runtime/images.tar.gz
           cp evidence/runtime-security.json evidence/runtime-security.effective.json evidence/runtime.cdx.json dist/security-runtime/
+          cp evidence/runtime-risk-summary.txt evidence/runtime-vendor-unfixed.tsv evidence/runtime-vendor-unfixed.openvex.json dist/security-runtime/
+          cp evidence/runtime-dpkg.tsv dist/security-runtime/runtime-packages.tsv
           tar -cf dist/security-runtime/ubuntu-backports-evidence.tar -C evidence ubuntu-backports ubuntu-backports-validation.json
           printf '%s\n' "$GITHUB_SHA" > dist/security-runtime/source-revision.txt
-          (cd dist/security-runtime && sha256sum -- *.json *.tar images.tar.gz source-revision.txt > SHA256SUMS)
+          (cd dist/security-runtime && sha256sum -- *.json *.tar *.tsv *.txt images.tar.gz > SHA256SUMS)
       - name: Retain verified runtime for immutable publication
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
