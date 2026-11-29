@@ -12,8 +12,8 @@ PastureStack is an independent community effort to preserve, audit, and moderniz
 
 **Upstream:** [`rancher/scheduler`](https://github.com/rancher/scheduler). This GitHub fork retains the upstream Git history, authorship, dates, and license notices. PastureStack maintenance is consolidated into one commit after the preserved upstream boundary.
 
-The disposable builder also selects the official `golang.org/x/net` 0.62.0,
-OpenTelemetry-Go 1.45.0, and containerd 2.3.6 security updates for Docker CLI
+The disposable builder also selects the official `golang.org/x/net` 0.63.0,
+OpenTelemetry-Go 1.47.0, and containerd 2.3.7 security updates for Docker CLI
 and Buildx. These tools are not copied into the runtime image.
 
 Builder kernel-header matches require an exact per-CVE applicability review,
@@ -69,9 +69,12 @@ Review [SECURITY.md](SECURITY.md) before changing credential handling, metadata 
 
 The inherited project remains licensed under [Apache License 2.0](LICENSE). PastureStack does not claim authorship of inherited work. See [ORIGIN.md](ORIGIN.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for provenance and bundled dependency notices.
 
-## October 2026 security maintenance
+## Build security
 
-Maintained Go builds select the patched Go 1.27.4 compiler without raising the existing Go language requirement. Ubuntu build/runtime stages apply the checksum-pinned `ca-certificates 20260816ubuntu0.26.04.1` security package after their frozen APT baseline; the final trust store and installed version are verified. Release artifacts must pass the repository's existing checks before publication.
+Build and runtime versions are checksum-pinned in the build recipe. Release
+checks verify the actual executable dependencies, package inventory and SBOM;
+source declarations alone do not establish installed versions. Raw scan reports
+and the exact vendor-unfixed review ledger remain part of the release evidence.
 
 ## Full-severity release policy
 
